@@ -1,8 +1,9 @@
-package com.mojanazwagithub.medicalclinic.service;
+package com.Patryk1726.medicalclinic.service;
 
-import com.mojanazwagithub.medicalclinic.error.PatientNotFoundException;
-import com.mojanazwagithub.medicalclinic.model.Patient;
-import com.mojanazwagithub.medicalclinic.repository.PatientRepository;
+import com.Patryk1726.medicalclinic.error.PatientNotFoundException;
+import com.Patryk1726.medicalclinic.model.ChangePasswordCommand;
+import com.Patryk1726.medicalclinic.model.Patient;
+import com.Patryk1726.medicalclinic.repository.PatientRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -37,6 +38,12 @@ public class PatientService {
     public Patient updatePatientByEmail(Patient patient, String email) {
         Patient existingPatient = findPatientByEmail(email);
         existingPatient.update(patient);
+        return existingPatient;
+    }
+
+    public Patient updatePassword(ChangePasswordCommand changePassword, String email) {
+        Patient existingPatient = findPatientByEmail(email);
+        patientRepository.updatePassword(changePassword, existingPatient);
         return existingPatient;
     }
 

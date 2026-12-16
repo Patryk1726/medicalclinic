@@ -1,4 +1,4 @@
-package com.mojanazwagithub.medicalclinic.model;
+package com.Patryk1726.medicalclinic.model;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

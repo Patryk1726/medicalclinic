@@ -1,7 +1,8 @@
-package com.mojanazwagithub.medicalclinic.controller;
+package com.Patryk1726.medicalclinic.controller;
 
-import com.mojanazwagithub.medicalclinic.model.Patient;
-import com.mojanazwagithub.medicalclinic.service.PatientService;
+import com.Patryk1726.medicalclinic.model.ChangePasswordCommand;
+import com.Patryk1726.medicalclinic.model.Patient;
+import com.Patryk1726.medicalclinic.service.PatientService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -45,5 +46,9 @@ public class PatientController {
     @PutMapping("/{email}")
     public Patient updatePatient(@RequestBody Patient patient, @PathVariable String email) {
         return patientService.updatePatientByEmail(patient, email);
+    }
+    @PatchMapping("/{email}")
+    public Patient updatePassword(@RequestBody ChangePasswordCommand changePassword, @PathVariable String email){
+        return patientService.updatePassword(changePassword, email);
     }
 }
