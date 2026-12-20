@@ -1,7 +1,6 @@
-package com.Patryk1726.medicalclinic.model;
+package com.Patryk1726.medicalclinic.dto;
 
 import lombok.Data;
-import lombok.RequiredArgsConstructor;
 
 @Data
 public class ChangePasswordCommand {
