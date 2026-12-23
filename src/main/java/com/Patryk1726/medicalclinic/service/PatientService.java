@@ -16,34 +16,23 @@ import java.util.List;
 public class PatientService {
 
     private final PatientRepository patientRepository;
-
-
-    private Patient findPatientByEmail(String email) {
-        return patientRepository.findPatientByEmail(email)
-                .orElseThrow(() -> new PatientNotFoundException(email));
-    }
+    private final PatientMapper mapper;
 
     public PatientResponse getPatient(String email) {
         Patient patient = findPatientByEmail(email);
-        PatientResponse response = new PatientResponse(patient.getEmail(), patient.getFirstName(),
-                patient.getLastName(), patient.getPhoneNumber(), patient.getBirthday());
-        return response;
+        return mapper.toResponse(patient);
     }
 
-    public List<Patient> findAll() {
-        return patientRepository.findAll();
+    public List<PatientResponse> findAll() {
+        return patientRepository.findAll().stream()
+                .map(mapper::toResponse)
+                .toList();
     }
 
     public PatientResponse createPatient(PatientRequest patientRequest) {
-        Patient req = new Patient(patientRequest.getEmail(), patientRequest.getPassword(), patientRequest.getIdCardNo(), patientRequest.getFirstName(),
-                patientRequest.getLastName(), patientRequest.getPhoneNumber(), patientRequest.getBirthday());
-
+        Patient req = mapper.toEntity(patientRequest);
         Patient entityPatient = patientRepository.createPatient(req);
-
-        PatientResponse responsePatient = new PatientResponse(entityPatient.getEmail(), entityPatient.getFirstName(),
-                entityPatient.getLastName(), entityPatient.getPhoneNumber(), entityPatient.getBirthday());
-
-        return responsePatient;
+        return mapper.toResponse(entityPatient);
     }
 
     public void deletePatient(String email) {
@@ -54,20 +43,20 @@ public class PatientService {
 
     public PatientResponse updatePatientByEmail(PatientRequest patientRequest, String email) {
         Patient existingPatient = findPatientByEmail(email);
-        Patient req = new Patient(patientRequest.getEmail(), patientRequest.getPassword(), patientRequest.getIdCardNo(),
-                patientRequest.getFirstName(), patientRequest.getLastName(), patientRequest.getPhoneNumber(), patientRequest.getBirthday());
-        existingPatient.update(req);
-        PatientResponse response = new PatientResponse(existingPatient.getEmail(), existingPatient.getFirstName(), existingPatient.getLastName(),
-                existingPatient.getPhoneNumber(), existingPatient.getBirthday());
-        return response;
+        Patient requestEntity = mapper.toEntity(patientRequest);
+        existingPatient.update(requestEntity);
+        return mapper.toResponse(existingPatient);
     }
 
     public PatientResponse updatePassword(ChangePasswordCommand changePassword, String email) {
         Patient existingPatient = findPatientByEmail(email);
         existingPatient.changePassword(changePassword.getPassword());
-        PatientResponse response = new PatientResponse(existingPatient.getEmail(), existingPatient.getFirstName(),
-                existingPatient.getLastName(), existingPatient.getPhoneNumber(), existingPatient.getBirthday());
-        return response;
+        return mapper.toResponse(existingPatient);
+    }
+
+    private Patient findPatientByEmail(String email) {
+        return patientRepository.findPatientByEmail(email)
+                .orElseThrow(() -> new PatientNotFoundException(email));
     }
 
 }

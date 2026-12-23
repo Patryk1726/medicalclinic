@@ -24,7 +24,7 @@ public class PatientController {
     }
 
     @GetMapping
-    public List<Patient> findAll() {
+    public List<PatientResponse> findAll() {
         return patientService.findAll();
     }
 
