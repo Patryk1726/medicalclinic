@@ -1,9 +1,9 @@
 package com.Patryk1726.medicalclinic.model;
-
 import lombok.AllArgsConstructor;
 import lombok.Data;
 
 import java.time.LocalDate;
+
 @Data
 @AllArgsConstructor
 public class Patient {
@@ -15,7 +15,7 @@ public class Patient {
     private String phoneNumber;
     private LocalDate birthday;
 
-    public void update(Patient patient){
+    public void update(Patient patient) {
         this.setEmail(patient.getEmail());
         this.setPassword(patient.getPassword());
         this.setIdCardNo(patient.getIdCardNo());
@@ -23,5 +23,9 @@ public class Patient {
         this.setLastName(patient.getLastName());
         this.setPhoneNumber(patient.getPhoneNumber());
         this.setBirthday(patient.getBirthday());
+    }
+
+    public void changePassword(String password) {
+        this.password = password;
     }
 }
