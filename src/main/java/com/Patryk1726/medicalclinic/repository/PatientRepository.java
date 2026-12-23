@@ -1,6 +1,5 @@
 package com.Patryk1726.medicalclinic.repository;
 
-import com.Patryk1726.medicalclinic.model.ChangePasswordCommand;
 import com.Patryk1726.medicalclinic.model.Patient;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
@@ -30,13 +29,10 @@ public class PatientRepository {
         patients.add(patient);
         return patient;
     }
-    //poprawic
+
     public void deletePatient(String email) {
         patients.removeIf(patient -> patient.getEmail().equals(email));
     }
 
-    public void updatePassword(ChangePasswordCommand changePassword, Patient existingPatient){
-        existingPatient.setPassword(changePassword.getPassword());
-    }
 
 }
