@@ -17,6 +17,7 @@ public class PatientService {
 
     private final PatientRepository patientRepository;
 
+
     private Patient findPatientByEmail(String email) {
         return patientRepository.findPatientByEmail(email)
                 .orElseThrow(() -> new PatientNotFoundException(email));
@@ -45,7 +46,7 @@ public class PatientService {
         return responsePatient;
     }
 
-    public void deletePatient(String email) { // poprawic bo nawet jak nie istnieje to jest 204 ok
+    public void deletePatient(String email) {
         findPatientByEmail(email);
         patientRepository.deletePatient(email);
 
